@@ -1,4 +1,4 @@
-# Team Management System
+# Smart Task and Team Management System
 
 A full-stack web portal for task and team management, built using React, Node.js (Express), and MySQL.
 
@@ -135,23 +135,3 @@ Create a database named `task_portal` and run the script in the **Database Scrip
 - **Access Control**: Users can only see, create, and manage projects/tasks they created.
 - **Task Assignment**: Any registered user in the system database can be assigned to a task.
 - **Client Storage**: User credentials and login states are stored as a JWT token in `localStorage`.
-
----
-
-## Presentation (PPT)
-- Project presentation slides: [Smart-Task & Team Management.pptx](./Smart-Task%20%26%20Team%20Management.pptx)
-
-### Slide Outlines (Copy-paste into Canva):
-* **Slide 1: Project Scope & Objectives**
-  * The Smart Task & Team Management Portal is a secure full-stack application built to coordinate team tasks and monitor workspace projects. It replaces scattered spreadsheets and emails with a single interface. Users can create distinct projects, assign tasks to other registered members, set priority levels, and view completion rates directly on their dashboards. The entire application is built on React for the UI, Node.js/Express for the REST API, and MySQL for relational storage.
-* **Slide 2: Technical Architecture**
-  * The system follows a classic three-tier architecture. The frontend React client communicates with the backend via stateless HTTP requests, securing all data transactions by passing a JSON Web Token (JWT) inside the Authorization header. On the backend, an Express server verifies the token through custom middleware before processing database reads or writes. Database queries are made asynchronously using connection pools via the mysql2 driver, ensuring resource efficiency.
-* **Slide 3: Database Schema & Logic**
-  * The MySQL schema uses three primary tables: Users, Projects, and Tasks. Relational integrity is managed directly at the database level to ensure consistency. When a project is deleted, all related tasks are automatically deleted (ON DELETE CASCADE). If a user profile is deleted, any tasks assigned to them remain in the database but have their assignee field set to null (ON DELETE SET NULL) to maintain project histories.
-* **Slide 4: API & Core Operations**
-  * All resource routes are fully protected under JWT verification. The application exposes public authentication endpoints (/api/auth/register and /api/auth/login) along with secure resource controllers (/api/projects and /api/tasks) that cover full creation, reading, updating, and deletion operations. User passwords are protected using bcrypt encryption before insertion.
-
----
-
-## Demo Video (Optional)
-- Project video demonstration: [demo_video.mp4](./demo_video.mp4)
